@@ -1,0 +1,4 @@
+# 锅圈食汇 · ZenmoFeiShi/Qx · 登录凭证保存后关闭此重写
+hostname = apigw.zzgqsh.com
+
+^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup) url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/GQSH.js

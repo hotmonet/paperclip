@@ -2014,7 +2014,7 @@
       ]
     }
   ],
-  "description": "44 条任务，含签到汇总。按需添加任务与附加组件，任务默认关闭。JS 来自 MaYIHEI/paperclip。",
+  "description": "45 条任务，含签到汇总。任务默认关闭，按需添加。脚本来自 MaYIHEI/paperclip 和 ZenmoFeiShi/Qx。",
   "task": [
     {
       "config": "0 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.js, tag=微博超话签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/weibotalk.png, enabled=false",
@@ -2188,6 +2188,10 @@
     {
       "config": "55 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/youzan/youzan.js, tag=影视飓风签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/youzan.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/youzan.snippet, tag=影视飓风签到（获取Cookie）"
+    },
+    {
+      "config": "20 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/GQSH.js, tag=锅圈食汇签到与积分任务, img-url=fork.knife.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/GQSH.snippet, tag=锅圈食汇（获取登录凭证）"
     }
   ]
 }
