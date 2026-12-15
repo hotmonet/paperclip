@@ -948,6 +948,7 @@
       "id": "paperclip.wps",
       "name": "WPS",
       "keys": [
+        "wps_accounts",
         "wps_sid",
         "wps_clear",
         "wps_task_hot",
@@ -960,19 +961,27 @@
       ],
       "settings": [
         {
+          "id": "wps_accounts",
+          "name": "已保存账号",
+          "val": "",
+          "type": "textarea",
+          "placeholder": "进活动页自动抓，每个账号一条",
+          "desc": "多账号列表，切换账号后各进一次活动页自动追加;同一账号重抓会覆盖"
+        },
+        {
           "id": "wps_sid",
-          "name": "Cookie(wps_sid)",
+          "name": "手填 Cookie(wps_sid)",
           "val": "",
           "type": "text",
-          "placeholder": "进活动页自动抓，或手填",
-          "desc": "WPS 登录态 wps_sid(长效，抓一次长期用);留空靠抓取自动写入"
+          "placeholder": "一般留空",
+          "desc": "手填一个 wps_sid，下次运行自动加进账号列表并清空本栏"
         },
         {
           "id": "wps_clear",
           "name": "清除 Cookie",
           "val": false,
           "type": "boolean",
-          "desc": "开启后运行一次会清空已抓 wps_sid 并自动复位为关闭;之后重新抓取"
+          "desc": "开启后运行一次会清空全部已抓账号并自动复位为关闭;之后重新抓取"
         },
         {
           "id": "wps_task_hot",
@@ -1388,6 +1397,302 @@
       ]
     },
     {
+      "id": "paperclip.sfexpress",
+      "name": "顺丰速运",
+      "keys": [
+        "sfexpress_data",
+        "sfexpress_clear",
+        "sfexpress_debug"
+      ],
+      "settings": [
+        {
+          "id": "sfexpress_clear",
+          "name": "清除 Cookie",
+          "val": false,
+          "type": "boolean",
+          "desc": "设为开启后，运行一次签到脚本会清空已抓的 Cookie，完成后自动复位为关闭；之后重新抓取"
+        },
+        {
+          "id": "sfexpress_debug",
+          "name": "调试模式",
+          "val": "false",
+          "type": "selects",
+          "items": [
+            {
+              "key": "false",
+              "label": "关闭"
+            },
+            {
+              "key": "true",
+              "label": "开启"
+            }
+          ],
+          "desc": "开启后打印接口原始响应"
+        }
+      ],
+      "author": "@MaYIHEI",
+      "repo": "https://github.com/MaYIHEI/paperclip/tree/main/app/sfexpress",
+      "script": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/app/sfexpress/sfexpress.js",
+      "icons": [
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/sfexpress.png",
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/sfexpress.png"
+      ]
+    },
+    {
+      "id": "paperclip.netease",
+      "name": "网易云",
+      "keys": [
+        "netease_cookie",
+        "netease_clear",
+        "netease_debug"
+      ],
+      "settings": [
+        {
+          "id": "netease_clear",
+          "name": "清除 Cookie",
+          "val": false,
+          "type": "boolean",
+          "desc": "设为开启后，运行一次签到脚本会清空已抓的 Cookie，完成后自动复位为关闭；之后重新抓取"
+        },
+        {
+          "id": "netease_debug",
+          "name": "调试模式",
+          "val": "false",
+          "type": "selects",
+          "items": [
+            {
+              "key": "false",
+              "label": "关闭"
+            },
+            {
+              "key": "true",
+              "label": "开启"
+            }
+          ],
+          "desc": "开启后打印接口原始响应"
+        }
+      ],
+      "author": "@MaYIHEI",
+      "repo": "https://github.com/MaYIHEI/paperclip/tree/main/app/netease",
+      "script": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/app/netease/netease.js",
+      "icons": [
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/netease.png",
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/netease.png"
+      ]
+    },
+    {
+      "id": "paperclip.amap",
+      "name": "高德地图",
+      "keys": [
+        "amap_cookie",
+        "amap_replay",
+        "amap_clear",
+        "amap_debug"
+      ],
+      "settings": [
+        {
+          "id": "amap_clear",
+          "name": "清除 Cookie",
+          "val": false,
+          "type": "boolean",
+          "desc": "设为开启后，运行一次签到脚本会清空已抓的 Cookie，完成后自动复位为关闭；之后重新抓取"
+        },
+        {
+          "id": "amap_debug",
+          "name": "调试模式",
+          "val": "false",
+          "type": "selects",
+          "items": [
+            {
+              "key": "false",
+              "label": "关闭"
+            },
+            {
+              "key": "true",
+              "label": "开启"
+            }
+          ],
+          "desc": "开启后打印接口原始响应"
+        }
+      ],
+      "author": "@MaYIHEI",
+      "repo": "https://github.com/MaYIHEI/paperclip/tree/main/app/amap",
+      "script": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/app/amap/amap.js",
+      "icons": [
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/amap.png",
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/amap.png"
+      ]
+    },
+    {
+      "id": "paperclip.hellobike",
+      "name": "哈啰",
+      "keys": [
+        "hellobike_token",
+        "hellobike_state",
+        "hellobike_clear",
+        "hellobike_debug"
+      ],
+      "settings": [
+        {
+          "id": "hellobike_clear",
+          "name": "清除 Cookie",
+          "val": false,
+          "type": "boolean",
+          "desc": "设为开启后，运行一次签到脚本会清空已抓的 Cookie，完成后自动复位为关闭；之后重新抓取"
+        },
+        {
+          "id": "hellobike_debug",
+          "name": "调试模式",
+          "val": "false",
+          "type": "selects",
+          "items": [
+            {
+              "key": "false",
+              "label": "关闭"
+            },
+            {
+              "key": "true",
+              "label": "开启"
+            }
+          ],
+          "desc": "开启后打印接口原始响应"
+        }
+      ],
+      "author": "@MaYIHEI",
+      "repo": "https://github.com/MaYIHEI/paperclip/tree/main/app/hellobike",
+      "script": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/app/hellobike/hellobike.js",
+      "icons": [
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/hellobike.png",
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/hellobike.png"
+      ]
+    },
+    {
+      "id": "paperclip.ikang",
+      "name": "爱康",
+      "keys": [
+        "ikang_token",
+        "ikang_clear",
+        "ikang_debug"
+      ],
+      "settings": [
+        {
+          "id": "ikang_clear",
+          "name": "清除 Cookie",
+          "val": false,
+          "type": "boolean",
+          "desc": "设为开启后，运行一次签到脚本会清空已抓的 Cookie，完成后自动复位为关闭；之后重新抓取"
+        },
+        {
+          "id": "ikang_debug",
+          "name": "调试模式",
+          "val": "false",
+          "type": "selects",
+          "items": [
+            {
+              "key": "false",
+              "label": "关闭"
+            },
+            {
+              "key": "true",
+              "label": "开启"
+            }
+          ],
+          "desc": "开启后打印接口原始响应"
+        }
+      ],
+      "author": "@MaYIHEI",
+      "repo": "https://github.com/MaYIHEI/paperclip/tree/main/app/ikang",
+      "script": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/app/ikang/ikang.js",
+      "icons": [
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/ikang.png",
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/ikang.png"
+      ]
+    },
+    {
+      "id": "paperclip.smzdm",
+      "name": "什么值得买",
+      "keys": [
+        "smzdm_cookie",
+        "smzdm_clear",
+        "smzdm_debug"
+      ],
+      "settings": [
+        {
+          "id": "smzdm_clear",
+          "name": "清除 Cookie",
+          "val": false,
+          "type": "boolean",
+          "desc": "设为开启后，运行一次签到脚本会清空已抓的 Cookie，完成后自动复位为关闭；之后重新抓取"
+        },
+        {
+          "id": "smzdm_debug",
+          "name": "调试模式",
+          "val": "false",
+          "type": "selects",
+          "items": [
+            {
+              "key": "false",
+              "label": "关闭"
+            },
+            {
+              "key": "true",
+              "label": "开启"
+            }
+          ],
+          "desc": "开启后打印接口原始响应"
+        }
+      ],
+      "author": "@MaYIHEI",
+      "repo": "https://github.com/MaYIHEI/paperclip/tree/main/app/smzdm",
+      "script": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/app/smzdm/smzdm.js",
+      "icons": [
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/smzdm.png",
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/smzdm.png"
+      ]
+    },
+    {
+      "id": "paperclip.youzan",
+      "name": "影视飓风",
+      "keys": [
+        "youzan_data",
+        "youzan_clear",
+        "youzan_debug"
+      ],
+      "settings": [
+        {
+          "id": "youzan_clear",
+          "name": "清除 Cookie",
+          "val": false,
+          "type": "boolean",
+          "desc": "设为开启后，运行一次签到脚本会清空已抓的 Cookie，完成后自动复位为关闭；之后重新抓取"
+        },
+        {
+          "id": "youzan_debug",
+          "name": "调试模式",
+          "val": "false",
+          "type": "selects",
+          "items": [
+            {
+              "key": "false",
+              "label": "关闭"
+            },
+            {
+              "key": "true",
+              "label": "开启"
+            }
+          ],
+          "desc": "开启后打印接口原始响应"
+        }
+      ],
+      "author": "@MaYIHEI",
+      "repo": "https://github.com/MaYIHEI/paperclip/tree/main/miniprogram/youzan",
+      "script": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/miniprogram/youzan/youzan.js",
+      "icons": [
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/youzan.png",
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/youzan.png"
+      ]
+    },
+    {
       "id": "paperclip.cmcc",
       "name": "中国移动",
       "keys": [
@@ -1436,6 +1741,48 @@
       "icons": [
         "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/cmcc.png",
         "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/cmcc.png"
+      ]
+    },
+    {
+      "id": "paperclip.unicom",
+      "name": "中国联通",
+      "keys": [
+        "unicom_login",
+        "unicom_clear",
+        "unicom_debug"
+      ],
+      "settings": [
+        {
+          "id": "unicom_clear",
+          "name": "清除 Cookie",
+          "val": false,
+          "type": "boolean",
+          "desc": "设为开启后，运行一次签到脚本会清空已抓的 Cookie，完成后自动复位为关闭；之后重新抓取"
+        },
+        {
+          "id": "unicom_debug",
+          "name": "调试模式",
+          "val": "false",
+          "type": "selects",
+          "items": [
+            {
+              "key": "false",
+              "label": "关闭"
+            },
+            {
+              "key": "true",
+              "label": "开启"
+            }
+          ],
+          "desc": "开启后打印接口原始响应"
+        }
+      ],
+      "author": "@MaYIHEI",
+      "repo": "https://github.com/MaYIHEI/paperclip/tree/main/app/unicom",
+      "script": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/app/unicom/unicom.js",
+      "icons": [
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/unicom.png",
+        "https://raw.githubusercontent.com/MaYIHEI/pin/main/app/unicom.png"
       ]
     },
     {
@@ -1667,148 +2014,180 @@
       ]
     }
   ],
-  "description": "第三方订阅整理：规则托管于 hotmonet/paperclip；签到和 Cookie JS 直接引用 MaYIHEI/paperclip。",
+  "description": "44 条任务，含签到汇总。按需添加任务与附加组件，任务默认关闭。JS 来自 MaYIHEI/paperclip。",
   "task": [
     {
-      "config": "0 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.js, tag=微博超话签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/weibo.png, enabled=false",
+      "config": "0 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.js, tag=微博超话签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/weibotalk.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/weibotalk.snippet, tag=微博超话签到（获取Cookie）"
     },
     {
-      "config": "10 0 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js, tag=腾讯视频签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/tenvideo.png, enabled=false",
+      "config": "10 0 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js, tag=腾讯视频签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/tenvideo.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/tenvideo.snippet, tag=腾讯视频签到（获取Cookie）"
     },
     {
-      "config": "13 6 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mihoyo/mihoyo.js, tag=米游社签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/mihoyo.png, enabled=false",
+      "config": "13 6 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mihoyo/mihoyo.js, tag=米游社签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/mihoyo.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/mihoyo.snippet, tag=米游社签到（获取Cookie）"
     },
     {
-      "config": "37 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/newmixc/newmixc.js, tag=一点万象签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/newmixc.png, enabled=false",
+      "config": "37 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/newmixc/newmixc.js, tag=一点万象签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/newmixc.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/newmixc.snippet, tag=一点万象签到（获取Cookie）"
     },
     {
-      "config": "15 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.js, tag=小米商城签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/mishop.png, enabled=false",
+      "config": "15 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.js, tag=小米商城签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/mishop.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/mishop.snippet, tag=小米商城签到（获取Cookie）"
     },
     {
-      "config": "30 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/milottery/milottery.js, tag=小米抽奖签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/mishop.png, enabled=false",
+      "config": "30 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/milottery/milottery.js, tag=小米抽奖签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/milottery.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/milottery.snippet, tag=小米抽奖签到（获取Cookie）"
     },
     {
-      "config": "5 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/youpin/youpin.js, tag=有品签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/youpin.png, enabled=false",
+      "config": "5 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/youpin/youpin.js, tag=有品签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/youpin.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/youpin.snippet, tag=有品签到（获取Cookie）"
     },
     {
-      "config": "0-59/19 8-10 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js, tag=龙湖App签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/lhtj.png, enabled=false",
+      "config": "0-59/19 8-10 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js, tag=龙湖App签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/lhtj_app.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/lhtj.snippet, tag=龙湖App签到（获取Cookie）"
     },
     {
-      "config": "30 7 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js, tag=QQ音乐每日任务, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/qqmusic.png, enabled=false",
+      "config": "30 7 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js, tag=QQ音乐每日任务, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/qqmusic.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/qqmusic.snippet, tag=QQ音乐每日任务（获取Cookie）"
     },
     {
-      "config": "* 9-10 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js, tag=QQ音乐定时金币, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/qqmusic.png, enabled=false",
+      "config": "* 9-10 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js, tag=QQ音乐定时金币, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/qqmusic.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/qqmusic.snippet, tag=QQ音乐定时金币（获取Cookie）"
     },
     {
-      "config": "5 0,8,12,16,20,22 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js, tag=QQ音乐红包雨, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/qqmusic.png, enabled=false",
+      "config": "5 0,8,12,16,20,22 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js, tag=QQ音乐红包雨, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/qqmusic.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/qqmusic.snippet, tag=QQ音乐红包雨（获取Cookie）"
     },
     {
-      "config": "20 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wanda/wanda.js, tag=万达电影签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/wanda.png, enabled=false",
+      "config": "20 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wanda/wanda.js, tag=万达电影签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/wanda.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/wanda.snippet, tag=万达电影签到（获取Cookie）"
     },
     {
-      "config": "20 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tingtingfm/tingtingfm.js, tag=听听FM签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/tingtingfm.png, enabled=false",
+      "config": "20 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tingtingfm/tingtingfm.js, tag=听听FM签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/tingtingfm.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/tingtingfm.snippet, tag=听听FM签到（获取Cookie）"
     },
     {
-      "config": "0 10 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.js, tag=WPS签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/wps.png, enabled=false",
+      "config": "0 10 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.js, tag=WPS签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/wps.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/wps.snippet, tag=WPS签到（获取Cookie）"
     },
     {
-      "config": "15 10 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.js, tag=扫描全能王签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/camscanner.png, enabled=false",
+      "config": "15 10 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.js, tag=扫描全能王签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/camscanner.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/camscanner.snippet, tag=扫描全能王签到（获取Cookie）"
     },
     {
-      "config": "33 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/dreame/dreame.js, tag=追觅签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/dreame.png, enabled=false",
+      "config": "33 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/dreame/dreame.js, tag=追觅签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/dreame.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/dreame.snippet, tag=追觅签到（获取Cookie）"
     },
     {
-      "config": "33 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/linghu/linghu.js, tag=灵狐灵购签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/linghu.png, enabled=false",
+      "config": "33 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/linghu/linghu.js, tag=灵狐灵购签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/linghu.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/linghu.snippet, tag=灵狐灵购签到（获取Cookie）"
     },
     {
-      "config": "0 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/nodeseek/nodeseek.js, tag=NodeSeek签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/nodeseek.png, enabled=false",
+      "config": "0 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/nodeseek/nodeseek.js, tag=NodeSeek签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/nodeseek.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/nodeseek.snippet, tag=NodeSeek签到（获取Cookie）"
     },
     {
-      "config": "10 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/pan1/pan1.js, tag=123社区签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/pan1.png, enabled=false",
+      "config": "10 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/pan1/pan1.js, tag=123社区签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/pan1.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/pan1.snippet, tag=123社区签到（获取Cookie）"
     },
     {
-      "config": "0 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js, tag=AgentRouter签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/icon.png, enabled=false"
+      "config": "0 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js, tag=AgentRouter签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/agentrouter.png, enabled=false"
     },
     {
-      "config": "30 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sgcc/sgcc.js, tag=网上国网签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sgcc.png, enabled=false"
+      "config": "30 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sgcc/sgcc.js, tag=网上国网签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/sgcc.png, enabled=false"
     },
     {
-      "config": "15 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/baidunetdisk/baidunetdisk.js, tag=百度网盘签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/baidunetdisk.png, enabled=false",
+      "config": "15 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/baidunetdisk/baidunetdisk.js, tag=百度网盘签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/baidunetdisk.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/baidunetdisk.snippet, tag=百度网盘签到（获取Cookie）"
     },
     {
-      "config": "40 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js, tag=徕芬签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/laifen.png, enabled=false",
+      "config": "40 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js, tag=徕芬签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/laifen.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/laifen.snippet, tag=徕芬签到（获取Cookie）"
     },
     {
-      "config": "30 11 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=签到汇总, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=false"
+      "config": "30 11 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=签到汇总, img-url=list.bullet.system, enabled=false"
     },
     {
-      "config": "20 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/heybox/heybox.js, tag=小黑盒签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/heybox.png, enabled=false",
+      "config": "20 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/heybox/heybox.js, tag=小黑盒签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/heybox.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/heybox.snippet, tag=小黑盒签到（获取Cookie）"
     },
     {
-      "config": "20 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js, tag=中国移动签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/cmcc.png, enabled=false",
+      "config": "20 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js, tag=中国移动签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/cmcc.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/cmcc.snippet, tag=中国移动签到（获取Cookie）"
     },
     {
-      "config": "0 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js, tag=泡泡玛特签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/popmart.png, enabled=false",
+      "config": "0 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js, tag=泡泡玛特签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/ppmt.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/ppmt.snippet, tag=泡泡玛特签到（获取Cookie）"
     },
     {
-      "config": "17 7 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/tuhu/tuhu.js, tag=途虎养车签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/tuhu.png, enabled=false",
+      "config": "17 7 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/tuhu/tuhu.js, tag=途虎养车签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/tuhu.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/tuhu.snippet, tag=途虎养车签到（获取Cookie）"
     },
     {
-      "config": "23 7 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/haidilao/haidilao.js, tag=海底捞签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/haidilao.png, enabled=false",
+      "config": "23 7 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/haidilao/haidilao.js, tag=海底捞签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/haidilao.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/haidilao.snippet, tag=海底捞签到（获取Cookie）"
     },
     {
-      "config": "5 0 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/huisheng/huisheng.js, tag=惠省红包墙签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/huisheng.png, enabled=false",
+      "config": "5 0 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/huisheng/huisheng.js, tag=惠省红包墙签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/huisheng.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/huisheng.snippet, tag=惠省红包墙签到（获取Cookie）"
     },
     {
-      "config": "37 7 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/miniso/miniso.js, tag=名创优品签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/miniso.png, enabled=false",
+      "config": "37 7 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/miniso/miniso.js, tag=名创优品签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/miniso.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/miniso.snippet, tag=名创优品签到（获取Cookie）"
     },
     {
-      "config": "5 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/longde/longde.js, tag=龙德广场签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/longde.png, enabled=false",
+      "config": "5 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/longde/longde.js, tag=龙德广场签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/longde.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/longde.snippet, tag=龙德广场签到（获取Cookie）"
     },
     {
-      "config": "0 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js, tag=龙湖天街签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/lhtj.png, enabled=false",
+      "config": "0 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js, tag=龙湖天街签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/lhtj.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/lhtj.snippet, tag=龙湖天街签到（获取Cookie）"
     },
     {
-      "config": "10 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js, tag=味多美签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/wedome.png, enabled=false",
+      "config": "10 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js, tag=味多美签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/wedome.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/wedome.snippet, tag=味多美签到（获取Cookie）"
     },
     {
-      "config": "8 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/bhg/bhg.js, tag=北京华联签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/bhg.png, enabled=false",
+      "config": "8 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/bhg/bhg.js, tag=北京华联签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/bhg.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/bhg.snippet, tag=北京华联签到（获取Cookie）"
     },
     {
-      "config": "0 10 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/linli/linli.js, tag=林里签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/linli.png, enabled=false",
+      "config": "0 10 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/linli/linli.js, tag=林里签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/linli.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/linli.snippet, tag=林里签到（获取Cookie）"
+    },
+    {
+      "config": "10 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/amap/amap.js, tag=高德地图签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/amap.png, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/amap.snippet, tag=高德地图签到（获取Cookie）"
+    },
+    {
+      "config": "0-59/5 * * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js, tag=哈啰签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/hellobike.png, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/hellobike.snippet, tag=哈啰签到（获取Cookie）"
+    },
+    {
+      "config": "20 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/ikang/ikang.js, tag=爱康签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/ikang.png, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/ikang.snippet, tag=爱康签到（获取Cookie）"
+    },
+    {
+      "config": "25 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/smzdm/smzdm.js, tag=什么值得买签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/smzdm.png, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/smzdm.snippet, tag=什么值得买签到（获取Cookie）"
+    },
+    {
+      "config": "30 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/unicom/unicom.js, tag=中国联通签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/unicom.png, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/unicom.snippet, tag=中国联通签到（获取Cookie）"
+    },
+    {
+      "config": "45 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sfexpress/sfexpress.js, tag=顺丰速运签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/sfexpress.png, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/sfexpress.snippet, tag=顺丰速运签到（获取Cookie）"
+    },
+    {
+      "config": "5 9,13,17,21,23 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/netease/netease.js, tag=网易云签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/netease.png, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/netease.snippet, tag=网易云签到（获取Cookie）"
+    },
+    {
+      "config": "55 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/youzan/youzan.js, tag=影视飓风签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/youzan.png, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/youzan.snippet, tag=影视飓风签到（获取Cookie）"
     }
   ]
 }
