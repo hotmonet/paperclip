@@ -225,6 +225,60 @@ $.log(`[INFO] 脚本版本 ${SCRIPT_VERSION}`);
 
 ---
 
+## 🔔 通知与签到战报规范
+
+同一次签到的结果有三处显示，各管各的详细程度：
+
+| 在哪看 | 显示什么 | 内容来自 |
+|---|---|---|
+| 脚本单独运行的通知 | **详细**：每项一行 | 脚本自己的 `$.msg` |
+| 11:30 签到汇总通知 / 签到战报收起的那一行 | **摘要**：一句话 | 状态记录的 `msg` |
+| 签到战报点开这一行 | **详细**：和单独运行的通知一样 | 通知原文，自动存进 `<id>_detail` |
+
+### 详细通知（`$.msg`）
+
+- 标题：脚本显示名。副标题：一句结论，如 `✅ 签到成功`、`✨ 今日已签到`、`🚫 Cookie 已失效`、`❌ 运行异常`
+- 正文：一项一行，开头用 `✅` 成功、`⚠️` 部分没拿到、`❌` 失败、`ℹ️` 说明，写成 `项目:结果`，如 `✅ 每日签到:成功 积分+1`
+- 积分、余额这类数字放最后一行
+
+### 摘要（状态记录 `msg`）
+
+- 一句话，写**这次拿到了什么**：每项奖励用 ` · ` 隔开，如 `+5 米金 · 连签 18 天`、`每日签到 1天会员/积分+1 · 天天抽奖 1积分`；只看汇总通知的人要能知道拿到了什么，所以写奖励，不要只写「5 项成功」这种数量
+- 没拿到奖励的项目不写，有没完成的放最后点名，如 `· 没完成:限量爆款`；不要写「签到成功」前缀；尽量 50 字以内，太长的明细留给详细通知
+- 失败写原因，如 `登录已失效`；积分余额填 `asset` 字段，不要塞进 `msg`
+- 用 [签到状态协议](docs/checkin-protocol.md) 的 `checkinReport` 写入
+
+### 详细内容自动同步到战报
+
+把「统一通知」那一行换成下面这段（`<id>` 换成脚本 id），脚本每次签到弹的通知会自动存一份给战报，不用另外写；抓 Cookie 时不存。同一天再跑只得到「今日已签」时（`saveStatus` 用 `keepReward` 保留了上次的奖励），战报也继续显示上次那份明细：
+
+```js
+$.merge = typeof $argument === "object" && !!$argument && $argument.merge === true;
+// 签到明细:签到时把要弹的通知原文存进 <id>_detail(一次运行弹多条就拼在一起),签到战报点开时显示;抓 Cookie 时不存;再跑只得到「今日已签」时战报仍显示上次的明细
+{
+    const post = $.msg.bind($), sent = [], run = Date.now(), capture = typeof $request !== "undefined" && !/^http:\/\/1\.1\.1\.1\/checkin\//.test($request.url);
+    $.msg = (t = "", s = "", b = "", ...o) => {
+        if (!capture) {
+            sent.push([s, b].filter(Boolean).join("\n"));
+            const get = (k) => { try { return JSON.parse($.getdata(k) || "null"); } catch (e) { return null; } };
+            const old = get("<id>_detail"), st = get("<id>_status");
+            // 上一次运行的明细留作 prev:再跑一次只得到「今日已签」、状态保留了上次的奖励时,战报显示 prev
+            const prev = old && old.r !== run ? (st && st.t >= (old.r || 0) ? { t: old.t, r: old.r, text: old.text } : old.prev) : old && old.prev;
+            $.setdata(JSON.stringify({ t: Date.now(), r: run, text: sent.join("\n\n").slice(0, 4000), prev }), "<id>_detail");
+        }
+        return $.merge ? console.log([t, s, b].filter((x) => typeof x === "string" && x).join("\n")) : post(t, s, b, ...o);
+    };
+}
+```
+
+### 新签到脚本接入清单
+
+1. 签到结束用 `checkinReport` 写状态（`s` / `msg` / `asset`，能算出来再写 `exp`），登记里带 `run`（立即签到地址）和 `open`（打开 App）；抓取存 Cookie 时，Cookie 和已存的不一样就写 `<id>_ck`（抓取时间，战报显示 Cookie 已用几天）
+2. 「统一通知」那一行用上面的片段
+3. `app/summary/summary.js`：`SCRIPTS` 加 `[显示名, "<id>_status"]`；`COOKIE_KEYS` 加这个脚本「清除 Cookie」时会删的键（靠账号密码登录的不加）
+4. 签到合集插件加开关、定时和立即签到规则，并把新开关 `${<id>}` 同时加进「签到汇总」定时和「签到战报」两条规则的参数里（漏了的话汇总或战报会当它关着、不显示）；Cookie 抓取合集加抓取规则
+5. 改完 Loon 的签到合集或 Cookie 抓取合集，跑一次 `node tools/gen-platforms.js`，重新生成 Surge 两个模块和 Quantumult X 任务仓库，和插件一起提交（不要手改生成出来的文件）。新开关还要放一张 144×144、**四角不透明**的方形图标到 `qx/icons/<开关名>.png`（QX 任务仓库显示不了更大的图；圆角由 QX 自己裁，透明的角会透出橙色底），透明部分用图标的底色或白色补满；缺了生成脚本会报错
+
 ## 🏷️ 状态徽章约定
 
 清单表格里"状态"列建议使用以下徽章:
