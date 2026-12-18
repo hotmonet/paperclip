@@ -2014,8 +2014,12 @@
       ]
     }
   ],
-  "description": "46 条任务，含签到汇总。任务默认关闭，按需添加。脚本来自 MaYIHEI/paperclip 和 ZenmoFeiShi/Qx。",
+  "description": "47 条任务，含签到汇总。任务默认关闭，按需添加。脚本来自 MaYIHEI/paperclip 和 ZenmoFeiShi/Qx。",
   "task": [
+    {
+      "config": "10 0,2,4,6,8,10,12,14,16,18,20,22 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/laoniangjiu.js, tag=老娘舅中式快餐签到, img-url=fork.knife.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/laoniangjiu.snippet, tag=老娘舅中式快餐（获取登录凭据）"
+    },
     {
       "config": "50 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/XXCD.js, tag=星星充电签到与任务, img-url=bolt.fill.system, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/XXCD.snippet, tag=星星充电（获取登录凭据）"

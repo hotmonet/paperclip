@@ -1,0 +1,5 @@
+# 老娘舅中式快餐 · ZenmoFeiShi/Qx · 获取成功后关闭重写
+hostname = webapi.qmai.cn, qmwebapi.qmai.cn
+
+^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.* url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/laoniangjiu.js
+^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/laoniangjiu.js
