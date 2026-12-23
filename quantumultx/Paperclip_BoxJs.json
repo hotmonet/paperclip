@@ -2014,8 +2014,12 @@
       ]
     }
   ],
-  "description": "49 条任务，含签到汇总。任务默认关闭，按需添加。脚本来自 MaYIHEI/paperclip 和 ZenmoFeiShi/Qx。",
+  "description": "50 条任务，含签到汇总。任务默认关闭，按需添加。脚本来自 MaYIHEI/paperclip 和 ZenmoFeiShi/Qx。",
   "task": [
+    {
+      "config": "5 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/cmcc_sign.js?v=1.0.0, tag=中国移动签到有礼（ZenmoFeiShi）, img-url=antenna.radiowaves.left.and.right.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/cmcc-sign.snippet?v=1.0.0, tag=中国移动签到有礼（ZenmoFeiShi 获取凭据）"
+    },
     {
       "config": "18 9 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/t3.js?v=1.0.0, tag=T3打车签到与福气任务, img-url=car.fill.system, enabled=false",
       "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/t3cx.snippet, tag=T3打车（获取登录凭据）"
