@@ -2014,31 +2014,83 @@
       ]
     }
   ],
-  "description": "50 条任务，含签到汇总。任务默认关闭，按需添加。脚本来自 MaYIHEI/paperclip 和 ZenmoFeiShi/Qx。",
+  "description": "66 条任务，含签到汇总。任务默认关闭，按需添加，同一服务只启用一个版本。脚本来自 MaYIHEI/paperclip 和 ZenmoFeiShi/Qx。",
   "task": [
     {
-      "config": "5 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/cmcc_sign.js?v=1.0.0, tag=中国移动签到有礼（ZenmoFeiShi）, img-url=antenna.radiowaves.left.and.right.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/cmcc-sign.snippet?v=1.0.0, tag=中国移动签到有礼（ZenmoFeiShi 获取凭据）"
+      "config": "25 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/teld.js?v=1.0.0, tag=特来电签到与CK刷新, img-url=bolt.car.fill.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/teld.snippet?v=1.0.0, tag=特来电（获取登录凭据）"
+    },
+    {
+      "config": "5 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/cmcc_sign.js?v=1.0.1, tag=中国移动签到有礼（ZenmoFeiShi）, img-url=antenna.radiowaves.left.and.right.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/cmcc-sign.snippet?v=1.0.1, tag=中国移动签到有礼（ZenmoFeiShi 获取凭据）"
     },
     {
       "config": "18 9 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/t3.js?v=1.0.0, tag=T3打车签到与福气任务, img-url=car.fill.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/t3cx.snippet, tag=T3打车（获取登录凭据）"
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/t3cx.snippet?v=1.0.0, tag=T3打车（获取登录凭据）"
     },
     {
       "config": "18 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pdddk.js?v=1.2.0, tag=拼多多打卡, img-url=cart.fill.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/pdddk.snippet, tag=拼多多打卡（获取登录凭据）"
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet?v=1.2.0, tag=拼多多打卡（获取登录凭据）"
     },
     {
       "config": "10 0,2,4,6,8,10,12,14,16,18,20,22 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/laoniangjiu.js, tag=老娘舅中式快餐签到, img-url=fork.knife.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/laoniangjiu.snippet, tag=老娘舅中式快餐（获取登录凭据）"
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/laoniangjiu.snippet, tag=老娘舅中式快餐（获取登录凭据）"
     },
     {
       "config": "50 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/XXCD.js, tag=星星充电签到与任务, img-url=bolt.fill.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/XXCD.snippet, tag=星星充电（获取登录凭据）"
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/xxcd.snippet, tag=星星充电（获取登录凭据）"
     },
     {
       "config": "0 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.js, tag=微博超话签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/weibotalk.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/weibotalk.snippet, tag=微博超话签到（获取Cookie）"
+    },
+    {
+      "config": "1 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/CalShot.js, tag=CalShot每日打卡, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/calshot.snippet, tag=CalShot每日打卡（获取登录凭据）"
+    },
+    {
+      "config": "8 1 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/hongze.js, tag=洪泽论坛签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/hongze.snippet, tag=洪泽论坛签到（获取登录凭据）"
+    },
+    {
+      "config": "45 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/LaiChong.js, tag=莱充签到视频与分享, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/laichong.snippet, tag=莱充签到视频与分享（获取登录凭据）"
+    },
+    {
+      "config": "1 0 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/LKXDYF.js, tag=老百姓大药房签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/lbx.snippet, tag=老百姓大药房签到（获取登录凭据）"
+    },
+    {
+      "config": "10 9 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/midea.js?v=1.0.2, tag=美的服务签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/midea.snippet?v=1.0.2, tag=美的服务签到（获取登录凭据）"
+    },
+    {
+      "config": "40 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js, tag=蔚来签到与惊喜商城, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/nio.snippet, tag=蔚来签到与惊喜商城（获取登录凭据）"
+    },
+    {
+      "config": "25 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pingme.js?v=1.0.1, tag=PingMe签到与5次视频, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pingme.snippet?v=1.0.1, tag=PingMe签到与5次视频（获取登录凭据）"
+    },
+    {
+      "config": "1 0 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/SLY.js, tag=随乐游, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/suileyoo.snippet, tag=随乐游（获取登录凭据）"
+    },
+    {
+      "config": "55 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js?v=1.0.1, tag=WeTalk签到与5次视频, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/wetalk.snippet?v=1.0.1, tag=WeTalk签到与5次视频（获取登录凭据）"
+    },
+    {
+      "config": "35 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wxnwhchd.js, tag=皖小能与芜湖充换电每日签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/wxnwhchd.snippet, tag=皖小能与芜湖充换电每日签到（获取登录凭据）"
+    },
+    {
+      "config": "5 9 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wytc.js, tag=芜优停车签到与积分任务, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/wytc.snippet, tag=芜优停车签到与积分任务（获取登录凭据）"
+    },
+    {
+      "config": "30 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/ymxk.js?v=1.0.0, tag=悦马星空签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/ymxk.snippet?v=1.0.0, tag=悦马星空签到（获取登录凭据）"
     },
     {
       "config": "10 0 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js, tag=腾讯视频签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/tenvideo.png, enabled=false",
@@ -2211,7 +2263,19 @@
     },
     {
       "config": "20 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/GQSH.js, tag=锅圈食汇签到与积分任务, img-url=fork.knife.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/GQSH.snippet, tag=锅圈食汇（获取登录凭证）"
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/guoquan.snippet, tag=锅圈食汇（获取登录凭证）"
+    },
+    {
+      "config": "1 0 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mixc_signin.js, tag=一点万象签到（ZenmoFeiShi 备选）, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/mixc.snippet, tag=一点万象签到（ZenmoFeiShi 备选）（获取登录凭据）"
+    },
+    {
+      "config": "1 0 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Nodeseek_NsCheckin.js, tag=NodeSeek签到（ZenmoFeiShi 备选）, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/nodeseek.snippet, tag=NodeSeek签到（ZenmoFeiShi 备选）（获取登录凭据）"
+    },
+    {
+      "config": "0,5,10,15,20,25,30,35,40,45,50,55 * * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/qqmusic.js?v=2.0.1, tag=QQ音乐全部任务（ZenmoFeiShi 备选）, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/qqmusic.snippet?v=2.0.1, tag=QQ音乐全部任务（ZenmoFeiShi 备选）（获取登录凭据）"
     }
   ]
 }
