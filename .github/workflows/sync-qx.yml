@@ -1,0 +1,98 @@
+name: Quantumult X 自动更新
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 22 * * *'
+permissions:
+  contents: write
+concurrency: sync-qx-gallery
+jobs:
+  sync:
+    if: github.repository == 'hotmonet/paperclip' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下载原仓库（只读取文件）
+        run: git clone --depth 1 --branch main https://github.com/ZenmoFeiShi/Qx.git "$RUNNER_TEMP/qx"
+      - name: 合并签到任务
+        shell: python
+        run: |
+          import json, os, re
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / 'qx'
+          target = Path('quantumultx/Paperclip_BoxJs.json')
+          data = json.loads(target.read_bytes())
+          tasks = data['task']
+          prefix = 'https://raw.githubusercontent.com/ZenmoFeiShi/Qx/'
+          url = re.escape(prefix) + r'(?:refs/heads/)?main/([A-Za-z0-9_./-]+\.js)(\?v=[0-9.]+)?'
+          old = {}
+          for task in tasks:
+              match = re.search(url, task['config'])
+              if match:
+                  old.setdefault(match[1], []).append(task)
+          def read(path):
+              if path.is_symlink() or not path.is_file() or root.resolve() not in path.resolve().parents:
+                  raise ValueError(path.name)
+              return path.read_text(encoding='utf-8-sig')
+          found = set()
+          changes = 0
+          for file in sorted((root / 'docs/qx').glob('*.snippet')):
+              if not re.fullmatch(r'[A-Za-z0-9_-]+\.snippet', file.name):
+                  continue
+              rules = read(file)
+              refs = set(re.findall(url + r'(?=\s|$)', rules))
+              if len(refs) != 1 or not re.search(r'(?m)^hostname\s*=\s*\S', rules):
+                  print('跳过复杂规则', file.name)
+                  continue
+              js, version = refs.pop()
+              if '..' in js or js.startswith('/') or js in found:
+                  continue
+              source = read(root / js)
+              pattern = r'(?m)^[ \t]*([0-9*,/-]+(?: +[0-9*,/-]+){4,5}) +' + url + r', *tag=([^,\r\n]+)'
+              matches = [m for m in re.finditer(pattern, source) if m[2] == js]
+              if len(matches) != 1:
+                  print('无唯一标准定时任务', file.name)
+                  continue
+              cron, _, ver, name = matches[0].groups()
+              if not re.search('签到|打卡|每日|积分|随乐游|全部任务|checkin|sign.?in', name + ' ' + source[:1500], re.I):
+                  continue
+              if not re.fullmatch(r'[\w一-龥 （）()·+&与🍗-]{1,60}', name):
+                  print('跳过非常规名称', file.name)
+                  continue
+              found.add(js)
+              link = prefix + 'refs/heads/main/' + js + (ver or '')
+              addon = prefix + 'main/docs/qx/' + file.name + version
+              if js in old:
+                  for item in old[js]:
+                      before = item.copy()
+                      item['config'] = re.sub(url, lambda m: link, item['config'], count=1)
+                      current = item.get('addons', '')
+                      if current.startswith((prefix, 'https://raw.githubusercontent.com/hotmonet/paperclip/')) and ', tag=' in current:
+                          item['addons'] = addon + current[current.index(', tag='):]
+                      if before != item:
+                          changes += 1
+                          print('更新', js)
+                  continue
+              if file.stem in ('nodeseek','mixc','qqmusic'):
+                  name = {'nodeseek':'NodeSeek签到','mixc':'一点万象签到','qqmusic':'QQ音乐全部任务'}[file.stem] + '（ZenmoFeiShi 备选）'
+              tasks.append(dict(config=f'{cron} {link}, tag={name}, img-url=calendar.system, enabled=false',
+                                addons=f'{addon}, tag={name}（获取登录凭据）'))
+              print('新增', js)
+              changes += 1
+          print('识别', len(found), '变更', changes, '总数', len(tasks))
+          if not found:
+              raise ValueError('未识别到任务，请检查原仓库格式')
+          for missing in old.keys() - found:
+              print('未匹配，保留原任务', missing)
+          if changes:
+              data['description'] = re.sub(r'^\d+ 条任务', f'{len(tasks)} 条任务', data['description'])
+              target.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+      - name: 仅提交订阅文件
+        run: |
+          git add -- quantumultx/Paperclip_BoxJs.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '自动同步 ZenmoFeiShi 签到任务'
+          git push origin HEAD:main
