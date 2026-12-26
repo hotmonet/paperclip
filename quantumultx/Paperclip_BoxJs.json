@@ -2014,7 +2014,7 @@
       ]
     }
   ],
-  "description": "68 条任务，含签到汇总。任务默认关闭，按需添加，同一服务只启用一个版本。脚本来自 MaYIHEI/paperclip 和 ZenmoFeiShi/Qx。",
+  "description": "69 条任务，含签到汇总。任务默认关闭，按需添加，同一服务只启用一个版本。脚本来自 MaYIHEI/paperclip 和 ZenmoFeiShi/Qx。",
   "task": [
     {
       "config": "25 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/teld.js?v=1.0.0, tag=特来电签到与CK刷新, img-url=bolt.car.fill.system, enabled=false",
@@ -2284,6 +2284,10 @@
     {
       "config": "25 8,12,20 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mlnb.js?v=1.0.0, tag=茉莉奶白, img-url=calendar.system, enabled=false",
       "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/mlnb.snippet?v=1.0.0, tag=茉莉奶白（获取登录凭据）"
+    },
+    {
+      "config": "35 7 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/ncxs.js?v=1.0.0, tag=奶茶先生, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/ncxs.snippet?v=1.0.0, tag=奶茶先生（获取登录凭据）"
     }
   ]
 }
