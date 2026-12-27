@@ -2014,7 +2014,7 @@
       ]
     }
   ],
-  "description": "77 条任务，含签到汇总。任务默认关闭，按需添加，同一服务只启用一个版本。脚本来自 MaYIHEI/paperclip 和 ZenmoFeiShi/Qx。",
+  "description": "76 条任务，含签到汇总。按需添加，新增默认关闭。来源：MaYIHEI、ZenmoFeiShi、d539834401、skysnow10、lailetijian-prog。",
   "task": [
     {
       "config": "25 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/teld.js?v=1.0.0, tag=特来电签到与CK刷新, img-url=bolt.car.fill.system, enabled=false",
@@ -2053,16 +2053,8 @@
       "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/hongze.snippet, tag=洪泽论坛签到（获取登录凭据）"
     },
     {
-      "config": "45 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/LaiChong.js, tag=莱充签到视频与分享, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/laichong.snippet, tag=莱充签到视频与分享（获取登录凭据）"
-    },
-    {
       "config": "1 0 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/LKXDYF.js, tag=老百姓大药房签到, img-url=calendar.system, enabled=false",
       "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/lbx.snippet, tag=老百姓大药房签到（获取登录凭据）"
-    },
-    {
-      "config": "10 9 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/midea.js?v=1.0.2, tag=美的服务签到, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/midea.snippet?v=1.0.2, tag=美的服务签到（获取登录凭据）"
     },
     {
       "config": "40 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js, tag=蔚来签到与惊喜商城, img-url=calendar.system, enabled=false",
@@ -2119,18 +2111,6 @@
     {
       "config": "0-59/19 8-10 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js, tag=龙湖App签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/lhtj_app.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/lhtj.snippet, tag=龙湖App签到（获取Cookie）"
-    },
-    {
-      "config": "30 7 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js, tag=QQ音乐每日任务, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/qqmusic.png, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/qqmusic.snippet, tag=QQ音乐每日任务（获取Cookie）"
-    },
-    {
-      "config": "* 9-10 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js, tag=QQ音乐定时金币, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/qqmusic.png, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/qqmusic.snippet, tag=QQ音乐定时金币（获取Cookie）"
-    },
-    {
-      "config": "5 0,8,12,16,20,22 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js, tag=QQ音乐红包雨, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/qqmusic.png, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/qqmusic.snippet, tag=QQ音乐红包雨（获取Cookie）"
     },
     {
       "config": "20 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wanda/wanda.js, tag=万达电影签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/wanda.png, enabled=false",
@@ -2206,10 +2186,6 @@
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/huisheng.snippet, tag=惠省红包墙签到（获取Cookie）"
     },
     {
-      "config": "37 7 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/miniso/miniso.js, tag=名创优品签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/miniso.png, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/miniso.snippet, tag=名创优品签到（获取Cookie）"
-    },
-    {
       "config": "5 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/longde/longde.js, tag=龙德广场签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/longde.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/longde.snippet, tag=龙德广场签到（获取Cookie）"
     },
@@ -2242,24 +2218,12 @@
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/ikang.snippet, tag=爱康签到（获取Cookie）"
     },
     {
-      "config": "25 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/smzdm/smzdm.js, tag=什么值得买签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/smzdm.png, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/smzdm.snippet, tag=什么值得买签到（获取Cookie）"
-    },
-    {
       "config": "30 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/unicom/unicom.js, tag=中国联通签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/unicom.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/unicom.snippet, tag=中国联通签到（获取Cookie）"
     },
     {
-      "config": "45 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sfexpress/sfexpress.js, tag=顺丰速运签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/sfexpress.png, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/sfexpress.snippet, tag=顺丰速运签到（获取Cookie）"
-    },
-    {
       "config": "5 9,13,17,21,23 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/netease/netease.js, tag=网易云签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/netease.png, enabled=false",
       "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/app/netease.snippet, tag=网易云签到（获取Cookie）"
-    },
-    {
-      "config": "55 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/youzan/youzan.js, tag=影视飓风签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/icons/youzan.png, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/refs/heads/main/quantumultx/cookie/miniprogram/youzan.snippet, tag=影视飓风签到（获取Cookie）"
     },
     {
       "config": "20 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/GQSH.js, tag=锅圈食汇签到与积分任务, img-url=fork.knife.system, enabled=false",
@@ -2272,10 +2236,6 @@
     {
       "config": "1 0 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Nodeseek_NsCheckin.js, tag=NodeSeek签到（ZenmoFeiShi 备选）, img-url=calendar.system, enabled=false",
       "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/nodeseek.snippet, tag=NodeSeek签到（ZenmoFeiShi 备选）（获取登录凭据）"
-    },
-    {
-      "config": "0,5,10,15,20,25,30,35,40,45,50,55 * * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/qqmusic.js?v=2.0.1, tag=QQ音乐全部任务（ZenmoFeiShi 备选）, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/qqmusic.snippet?v=2.0.1, tag=QQ音乐全部任务（ZenmoFeiShi 备选）（获取登录凭据）"
     },
     {
       "config": "38 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/alittle_sign.js?v=1.0.0, tag=一点点奶茶签到, img-url=calendar.system, enabled=false",
@@ -2294,32 +2254,68 @@
       "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/weigang.snippet?v=1.0.0, tag=卫岗牛奶（获取登录凭据）"
     },
     {
-      "config": "20 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmccbj/cmccbj.js, tag=北京移动签到, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/app-cmccbj.snippet, tag=北京移动签到（获取登录凭据）"
+      "config": "5 8 * * * https://raw.githubusercontent.com/d539834401/QxSignUp/master/wentiweilaihui_signin.js, tag=未来荟签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/signup-wentiweilaihui_signin.snippet, tag=未来荟签到（获取登录凭据）"
     },
     {
-      "config": "20 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lvcchong/lvcchong.js, tag=驴充充签到（App）, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/app-lvcchong.snippet, tag=驴充充签到（App）（获取登录凭据）"
+      "config": "25 7 * * * https://raw.githubusercontent.com/d539834401/QxSignUp/master/huaruntong_999_quiz.js, tag=华润通·999答题, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/signup-huaruntong_999_quiz.snippet, tag=华润通·999答题（获取登录凭据）"
     },
     {
-      "config": "30 7 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/bibisheng/bibisheng.js, tag=笔笔省签到, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/miniprogram-bibisheng.snippet, tag=笔笔省签到（获取登录凭据）"
+      "config": "35 7 * * * https://raw.githubusercontent.com/d539834401/QxSignUp/master/qishui_signin.js, tag=汽水音乐签到（实验版）, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/signup-qishui_signin.snippet, tag=汽水音乐签到（实验版）（获取登录凭据）"
     },
     {
-      "config": "5 0 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/casetify/casetify.js, tag=CASETiFY签到, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/miniprogram-casetify.snippet, tag=CASETiFY签到（获取登录凭据）"
+      "config": "8 0 * * * https://raw.githubusercontent.com/d539834401/QxSignUp/master/kurobbs_wuwa_signin.js, tag=库街区·鸣潮签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/signup-kurobbs_wuwa_signin.snippet, tag=库街区·鸣潮签到（获取登录凭据）"
     },
     {
-      "config": "20 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lvcchong/lvcchong.js, tag=驴充充签到（小程序）, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/miniprogram-lvcchong.snippet, tag=驴充充签到（小程序）（获取登录凭据）"
+      "config": "7 8 * * * https://raw.githubusercontent.com/d539834401/QxSignUp/master/taptap_wuwa_signin.js, tag=TapTap·鸣潮签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/signup-taptap_wuwa_signin.snippet, tag=TapTap·鸣潮签到（获取登录凭据）"
     },
     {
-      "config": "20 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/songshan/songshan.js, tag=松山棉店签到, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/miniprogram-songshan.snippet, tag=松山棉店签到（获取登录凭据）"
+      "config": "8 8 * * * https://raw.githubusercontent.com/d539834401/QxSignUp/master/yaduo_signin.js, tag=亚朵酒店签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/signup-yaduo_signin.snippet, tag=亚朵酒店签到（获取登录凭据）"
     },
     {
-      "config": "15 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/topsports/topsports.js, tag=滔搏签到, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/miniprogram-topsports.snippet, tag=滔搏签到（获取登录凭据）"
+      "config": "5 9 * * * https://raw.githubusercontent.com/d539834401/QxSignUp/master/huazhu_signin.js, tag=华住会签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/signup-huazhu_signin.snippet, tag=华住会签到（获取登录凭据）"
+    },
+    {
+      "config": "35 8,20 * * * https://raw.githubusercontent.com/d539834401/QxSignUp/master/cmcc_qd7_signin.js?v=20261204.1, tag=中国移动7日打卡（待验证）, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/signup-cmcc_qd7_signin.snippet, tag=中国移动7日打卡（待验证）（获取登录凭据）"
+    },
+    {
+      "config": "47 8,20 * * * https://raw.githubusercontent.com/d539834401/QxSignUp/master/cmcc_js_signin.js?v=20261204.2, tag=江苏移动签到（待验证）, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/signup-cmcc_js_signin.snippet, tag=江苏移动签到（待验证）（获取登录凭据）"
+    },
+    {
+      "config": "30 8 * * * https://raw.githubusercontent.com/skysnow10/qx-xiugai/main/checkin/tasiting.js, tag=塔斯汀签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/sky-tasiting.snippet, tag=塔斯汀签到（获取登录凭据）"
+    },
+    {
+      "config": "24 7,19 * * * https://raw.githubusercontent.com/skysnow10/qx-xiugai/main/checkin/xiecheng.js, tag=携程会员签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/sky-xiecheng.snippet, tag=携程会员签到（获取登录凭据）"
+    },
+    {
+      "config": "10 8 * * * https://raw.githubusercontent.com/skysnow10/qx-xiugai/main/checkin/fengxianghui.js, tag=丰享汇签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/sky-fengxianghui.snippet, tag=丰享汇签到（获取登录凭据）"
+    },
+    {
+      "config": "40 8 * * * https://raw.githubusercontent.com/skysnow10/qx-xiugai/main/checkin/wangyu.js, tag=网鱼电竞签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/sky-wangyu.snippet, tag=网鱼电竞签到（获取登录凭据）"
+    },
+    {
+      "config": "22 8 * * * https://raw.githubusercontent.com/lailetijian-prog/qx-rewrite/main/mxbc/mxbc-v3.js?v=3, tag=蜜雪冰城签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/rewrite-mxbc.snippet, tag=蜜雪冰城签到（获取登录凭据）"
+    },
+    {
+      "config": "30 8 * * * https://raw.githubusercontent.com/lailetijian-prog/qx-rewrite/main/meituan-coupon/meituan-coupon.js, tag=美团每日领券, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/rewrite-meituan-coupon.snippet, tag=美团每日领券（获取登录凭据）"
+    },
+    {
+      "config": "1 0 * * * https://raw.githubusercontent.com/lailetijian-prog/qx-rewrite/main/jd-signin/SignIn-v2.js, tag=京东领京豆签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/rewrite-jd-signin.snippet, tag=京东领京豆签到（获取登录凭据）"
     }
   ]
 }
