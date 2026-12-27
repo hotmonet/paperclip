@@ -10,11 +10,13 @@ jobs:
   sync:
     if: github.repository == 'hotmonet/paperclip' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: 下载原仓库（只读取文件）
-        run: git clone --depth 1 --branch main https://github.com/ZenmoFeiShi/Qx.git "$RUNNER_TEMP/qx"
+        run: |
+          git clone --depth 1 --branch main https://github.com/MaYIHEI/paperclip.git "$RUNNER_TEMP/paperclip"
+          git clone --depth 1 --branch main https://github.com/ZenmoFeiShi/Qx.git "$RUNNER_TEMP/qx"
       - name: 合并签到任务
         shell: python
         run: |
@@ -85,14 +87,79 @@ jobs:
               raise ValueError('未识别到任务，请检查原仓库格式')
           for missing in old.keys() - found:
               print('未匹配，保留原任务', missing)
+          paper = root.parent / 'paperclip'
+          base = 'https://raw.githubusercontent.com/MaYIHEI/paperclip/'
+          raw = 'https://raw.githubusercontent.com/hotmonet/paperclip/main/'
+          managed = target.parent / 'auto-cookie'
+          if target.parent.is_symlink() or managed.is_symlink() or target.is_symlink():
+              raise ValueError('订阅目录异常')
+          managed.mkdir(exist_ok=True)
+          def key(link):
+              return link.split('main/',1)[-1].split('?')[0]
+          existing = {}
+          for item in tasks:
+              if base in item['config']:
+                  path = key(item['config'].split(base,1)[1].split(',')[0])
+                  existing.setdefault(path, []).append(item)
+          matched = set()
+          for category in ('app','miniprogram'):
+              for doc in sorted((paper/category).glob('*/README.md')):
+                  slug = doc.parent.name
+                  if not re.fullmatch('[a-zA-Z0-9_-]+',slug) or paper.resolve() not in doc.resolve().parents:
+                      continue
+                  folder = category+'/'+slug
+                  text = doc.read_text(encoding='utf-8-sig')
+                  section = re.search(r'(?ims)^#{2,4} +Quantumult X[ \t]*\n(.*?)(?=^#{2,4} |\Z)',text)
+                  if not section:
+                      print('未找到 Quantumult X 配置',folder)
+                      continue
+                  lines = [line.strip() for line in section[1].splitlines()]
+                  jsurl = re.escape(base)+r'(?:refs/heads/)?main/'+re.escape(folder)+r'/([\w.-]+\.js)(?:\?v=[0-9.]+)?'
+                  def valid(link):
+                      m = re.fullmatch(jsurl,link)
+                      return m and (doc.parent/m[1]).is_file() and not (doc.parent/m[1]).is_symlink()
+                  jobs = [re.fullmatch(r'([0-9*,/-]+(?: +[0-9*,/-]+){4,5}) +(https://[^, ]+), *tag=([^,]+)(?:,.*)?',l) for l in lines]
+                  jobs = [m for m in jobs if m and valid(m[2])]
+                  matched.update(key(m[2]) for m in jobs)
+                  if not jobs or all(key(m[2]) in existing and not any(raw+managed.as_posix()+'/' in t.get('addons','') for t in existing[key(m[2])]) for m in jobs):
+                      continue
+                  hosts = [l for l in lines if re.fullmatch(r'hostname *= *[a-zA-Z0-9.*_-]+(?: *, *[a-zA-Z0-9.*_-]+)*',l)]
+                  rules = [l for l in lines if ' url ' in l]
+                  if len(jobs)!=1 or len(hosts)!=1 or not rules or any(not re.fullmatch(r'\^https?\S+ url script-(?:request|response)-(?:header|body) https://\S+',l) or not valid(l.split()[-1]) for l in rules):
+                      print('需人工检查',folder)
+                      continue
+                  cron,link,name = jobs[0].groups()
+                  if not re.fullmatch(r'[^=,\r\n]{1,80}',name) or '签到' not in name:
+                      print('跳过非标准任务',folder)
+                      continue
+                  if slug=='lvcchong':
+                      name += '（App）' if category=='app' else '（小程序）'
+                  out = managed / (category+'-'+slug+'.snippet')
+                  if out.is_symlink():
+                      raise ValueError('附加组件路径异常')
+                  body = '\n'.join(rules)+'\n\n'+hosts[0]+'\n'
+                  if not out.exists() or out.read_text(encoding='utf8') != body:
+                      out.write_text(body,encoding='utf8')
+                      print('生成附加组件',folder)
+                  if key(link) not in existing:
+                      item = dict(config=f'{cron} {link}, tag={name}, img-url=calendar.system, enabled=false',
+                                  addons=f'{raw}{out.as_posix()}, tag={name}（获取登录凭据）')
+                      tasks.append(item)
+                      existing[key(link)] = [item]
+                      changes += 1
+                      print('新增',name)
+          if not matched:
+              raise ValueError('未识别到 Paperclip 配置')
+          print('Paperclip 已识别脚本',len(matched),'合集共',len(tasks),'条')
+
           if changes:
               data['description'] = re.sub(r'^\d+ 条任务', f'{len(tasks)} 条任务', data['description'])
               target.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
       - name: 仅提交订阅文件
         run: |
-          git add -- quantumultx/Paperclip_BoxJs.json
+          git add -- quantumultx/Paperclip_BoxJs.json quantumultx/auto-cookie/
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m '自动同步 ZenmoFeiShi 签到任务'
+          git commit -m '同步两个仓库的签到任务'
           git push origin HEAD:main
