@@ -10,156 +10,308 @@ jobs:
   sync:
     if: github.repository == 'hotmonet/paperclip' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: 下载原仓库（只读取文件）
+      - name: 下载配置和脚本供静态检查
+        shell: bash
         run: |
-          git clone --depth 1 --branch main https://github.com/MaYIHEI/paperclip.git "$RUNNER_TEMP/paperclip"
-          git clone --depth 1 --branch main https://github.com/ZenmoFeiShi/Qx.git "$RUNNER_TEMP/qx"
-      - name: 合并签到任务
+          set -euo pipefail
+          fetch() {
+            git clone --depth 1 --single-branch --branch "$2" "https://github.com/$1.git" "$RUNNER_TEMP/$3"
+          }
+          fetch MaYIHEI/paperclip main paper
+          fetch ZenmoFeiShi/Qx main qx
+          fetch d539834401/QxSignUp master signup
+          fetch skysnow10/qx-xiugai main sky
+          fetch lailetijian-prog/qx-rewrite main rewrite
+      - name: 过滤归档、按活动去重、生成任务与独立附加组件
         shell: python
         run: |
           import json, os, re
           from pathlib import Path
-          root = Path(os.environ['RUNNER_TEMP']) / 'qx'
-          target = Path('quantumultx/Paperclip_BoxJs.json')
-          data = json.loads(target.read_bytes())
-          tasks = data['task']
-          prefix = 'https://raw.githubusercontent.com/ZenmoFeiShi/Qx/'
-          url = re.escape(prefix) + r'(?:refs/heads/)?main/([A-Za-z0-9_./-]+\.js)(\?v=[0-9.]+)?'
-          old = {}
-          for task in tasks:
-              match = re.search(url, task['config'])
-              if match:
-                  old.setdefault(match[1], []).append(task)
-          def read(path):
-              if path.is_symlink() or not path.is_file() or root.resolve() not in path.resolve().parents:
-                  raise ValueError(path.name)
-              return path.read_text(encoding='utf-8-sig')
-          found = set()
-          changes = 0
-          for file in sorted((root / 'docs/qx').glob('*.snippet')):
-              if not re.fullmatch(r'[A-Za-z0-9_-]+\.snippet', file.name):
-                  continue
-              rules = read(file)
-              refs = set(re.findall(url + r'(?=\s|$)', rules))
-              if len(refs) != 1 or not re.search(r'(?m)^hostname\s*=\s*\S', rules):
-                  print('跳过复杂规则', file.name)
-                  continue
-              js, version = refs.pop()
-              if '..' in js or js.startswith('/') or js in found:
-                  continue
-              source = read(root / js)
-              pattern = r'(?m)^[ \t]*([0-9*,/-]+(?: +[0-9*,/-]+){4,5}) +' + url + r', *tag=([^,\r\n]+)'
-              matches = [m for m in re.finditer(pattern, source) if m[2] == js]
-              if len(matches) != 1:
-                  print('无唯一标准定时任务', file.name)
-                  continue
-              cron, _, ver, name = matches[0].groups()
-              if not re.search('签到|打卡|每日|积分|随乐游|全部任务|checkin|sign.?in', name + ' ' + source[:1500], re.I):
-                  continue
-              if not re.fullmatch(r'[\w一-龥 （）()·+&与🍗-]{1,60}', name):
-                  print('跳过非常规名称', file.name)
-                  continue
-              found.add(js)
-              link = prefix + 'refs/heads/main/' + js + (ver or '')
-              addon = prefix + 'main/docs/qx/' + file.name + version
-              if js in old:
-                  for item in old[js]:
-                      before = item.copy()
-                      item['config'] = re.sub(url, lambda m: link, item['config'], count=1)
-                      current = item.get('addons', '')
-                      if current.startswith((prefix, 'https://raw.githubusercontent.com/hotmonet/paperclip/')) and ', tag=' in current:
-                          item['addons'] = addon + current[current.index(', tag='):]
-                      if before != item:
-                          changes += 1
-                          print('更新', js)
-                  continue
-              if file.stem in ('nodeseek','mixc','qqmusic'):
-                  name = {'nodeseek':'NodeSeek签到','mixc':'一点万象签到','qqmusic':'QQ音乐全部任务'}[file.stem] + '（ZenmoFeiShi 备选）'
-              tasks.append(dict(config=f'{cron} {link}, tag={name}, img-url=calendar.system, enabled=false',
-                                addons=f'{addon}, tag={name}（获取登录凭据）'))
-              print('新增', js)
-              changes += 1
-          print('识别', len(found), '变更', changes, '总数', len(tasks))
-          if not found:
-              raise ValueError('未识别到任务，请检查原仓库格式')
-          for missing in old.keys() - found:
-              print('未匹配，保留原任务', missing)
-          paper = root.parent / 'paperclip'
-          base = 'https://raw.githubusercontent.com/MaYIHEI/paperclip/'
-          raw = 'https://raw.githubusercontent.com/hotmonet/paperclip/main/'
-          managed = target.parent / 'auto-cookie'
-          if target.parent.is_symlink() or managed.is_symlink() or target.is_symlink():
+
+          # 只用公开的项目名和路径，不连接青龙，不需要密钥。
+          # 青龙已覆盖的活动。以后更换分工时可编辑这个集合。
+          QL = {'qqmusic','laichong','midea','smzdm','sfexpress','miniso','ysjf','naixue','hrt','casetify'}
+          ROOT = Path(os.environ['RUNNER_TEMP'])
+          RAW = 'https://raw.githubusercontent.com/'
+          P = RAW+'MaYIHEI/paperclip/'
+          Z = RAW+'ZenmoFeiShi/Qx/'
+          S = RAW+'d539834401/QxSignUp/master/'
+          X = RAW+'skysnow10/qx-xiugai/main/checkin/'
+          R = RAW+'lailetijian-prog/qx-rewrite/main/'
+          file = Path('quantumultx/Paperclip_BoxJs.json')
+          out = file.parent/'auto-cookie'
+          if any(p.is_symlink() for p in (file.parent, file, out)):
               raise ValueError('订阅目录异常')
-          managed.mkdir(exist_ok=True)
-          def key(link):
-              return link.split('main/',1)[-1].split('?')[0]
-          existing = {}
-          for item in tasks:
-              if base in item['config']:
-                  path = key(item['config'].split(base,1)[1].split(',')[0])
-                  existing.setdefault(path, []).append(item)
-          matched = set()
-          for category in ('app','miniprogram'):
-              for doc in sorted((paper/category).glob('*/README.md')):
+          data = json.loads(file.read_bytes())
+          old = data['task']
+          if not isinstance(old,list) or not old:
+              raise ValueError('订阅为空，停止写入')
+          out.mkdir(exist_ok=True)
+          generated = {}
+          archived = set()
+          def read(repo, path):
+              base = ROOT/repo
+              f = base/path
+              if base.resolve() not in f.resolve().parents or f.is_symlink() or not f.is_file():
+                  raise ValueError('无法核对上游文件 '+path)
+              return f.read_text(encoding='utf-8-sig')
+          def inactive(text):
+              return bool(re.search(r'已归档|停止维护|不再维护|已停止维护|已废弃|^\s*(?:#|//|\*)*\s*(?:status\s*:\s*)?archived\b',text,re.I|re.M))
+          def link(t):
+              return t['config'].split('https://',1)[-1].split(',')[0].strip()
+          def label(t):
+              return t['config'].partition('tag=')[2].split(',')[0].strip()
+          def identity(url):
+              return url.removeprefix('https://').replace('/refs/heads/','/').split('?')[0]
+          def key(t):
+              return identity(link(t))
+          def standard(s):
+              return re.sub(r'[\s·（）()、_-]+','',s).casefold()
+          def covered(k, name):
+              # 按实际活动匹配。不使用“华润通”“小米”“移动”等宽泛关键词。
+              stem = k.rsplit('/',1)[-1].removesuffix('.js').lower()
+              aliases = {'youzan':'ysjf','yingshujufeng':'ysjf','mcyp':'miniso','sfsy':'sfexpress',
+                         'sfexpress_signin':'sfexpress','huaruntong_signin':'hrt','nxdc':'naixue','mdhy':'midea'}
+              if stem=='youzan' and '影视飓风' not in name:
+                  return False
+              if aliases.get(stem,stem) in QL:
+                  return True
+              names = {'华润通签到':'hrt','华润通每日签到':'hrt','奈雪签到':'naixue','奈雪的茶签到':'naixue',
+                       '美的会员签到':'midea','美的服务签到':'midea','莱充签到':'laichong','名创优品签到':'miniso',
+                       '顺丰速运签到':'sfexpress','影视飓风签到':'ysjf','什么值得买签到':'smzdm',
+                       'qq音乐签到':'qqmusic','qq音乐每日任务':'qqmusic','qq音乐定时金币':'qqmusic','qq音乐红包雨':'qqmusic'}
+              return names.get(standard(name)) in QL
+
+          cron = r'[0-9*,/-]+(?: +[0-9*,/-]+){4,5}'
+          def jobs(text):
+              return re.findall(r'(?m)^[ \t]*(?:\* +)?('+cron+r') +(https://[^,\s]+), *tag=([^,\r\n]+)',text)
+          def hosts(text):
+              values = re.findall(r'(?mi)^hostname[ \t]*=[ \t]*(.+)$',text)
+              return list(dict.fromkeys(x for s in values for x in re.split(r'[,\s]+',s.replace('%APPEND%','')) if x))
+          def rulelines(text):
+              return [('^'+l if l.startswith('http') else l) for l in map(str.strip,text.splitlines()) if l.startswith(('^http','http')) and ' url script-' in l]
+          def snippet(code, lines, domains, allowed):
+              if not re.fullmatch('[a-zA-Z0-9_-]+',code) or not lines or not domains:
+                  raise ValueError('附加组件不完整 '+code)
+              if not all(re.fullmatch(r'(?:\*\.)?[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+',h) for h in domains):
+                  raise ValueError('域名格式需核对 '+code)
+              for line in lines:
+                  if not re.fullmatch(r'\^https?\S+ url script-(?:request|response)-(?:header|body) https://\S+',line) or identity(line.split()[-1]) not in allowed:
+                      raise ValueError('重写目标需核对 '+code)
+              dest = out/(code+'.snippet')
+              body = '\n'.join(lines)+'\n\nhostname = '+', '.join(domains)+'\n'
+              return RAW+'hotmonet/paperclip/main/'+dest.as_posix(), (dest,body)
+          def task(time,url,name,addon):
+              if not re.fullmatch(cron,time) or not re.fullmatch(r'[^=,\r\n]{1,80}',name):
+                  raise ValueError('定时或名称格式异常')
+              return dict(config=f'{time} {url}, tag={name}, img-url=calendar.system, enabled=false',
+                          addons=f'{addon}, tag={name}（获取登录凭据）')
+          def log(s):
+              print(s)
+              if os.getenv('GITHUB_STEP_SUMMARY'):
+                  with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf8') as f:
+                      print('- '+s,file=f)
+
+          # 同时核对分类索引和各项目说明，包含“已知限制（已归档）”等页内标记。
+          paper = []
+          dead_folders = set()
+          for cat in ('app','miniprogram'):
+              index = read('paper',cat+'/README.md')
+              for row in index.splitlines():
+                  m = re.search(r'\]\(\./([\w-]+)/?\)',row)
+                  if m and inactive(row):
+                      dead_folders.add(identity(P+'main/'+cat+'/'+m[1]+'/'))
+              for doc in sorted((ROOT/'paper'/cat).glob('*/README.md')):
                   slug = doc.parent.name
-                  if not re.fullmatch('[a-zA-Z0-9_-]+',slug) or paper.resolve() not in doc.resolve().parents:
+                  if not re.fullmatch('[a-zA-Z0-9_-]+',slug):
                       continue
-                  folder = category+'/'+slug
-                  text = doc.read_text(encoding='utf-8-sig')
+                  folder = cat+'/'+slug
+                  base = identity(P+'main/'+folder+'/')
+                  text = read('paper',folder+'/README.md')
+                  if inactive(text) or base in dead_folders:
+                      dead_folders.add(base)
+                      continue
                   section = re.search(r'(?ims)^#{2,4} +Quantumult X[ \t]*\n(.*?)(?=^#{2,4} |\Z)',text)
                   if not section:
-                      print('未找到 Quantumult X 配置',folder)
                       continue
-                  lines = [line.strip() for line in section[1].splitlines()]
-                  jsurl = re.escape(base)+r'(?:refs/heads/)?main/'+re.escape(folder)+r'/([\w.-]+\.js)(?:\?v=[0-9.]+)?'
-                  def valid(link):
-                      m = re.fullmatch(jsurl,link)
-                      return m and (doc.parent/m[1]).is_file() and not (doc.parent/m[1]).is_symlink()
-                  jobs = [re.fullmatch(r'([0-9*,/-]+(?: +[0-9*,/-]+){4,5}) +(https://[^, ]+), *tag=([^,]+)(?:,.*)?',l) for l in lines]
-                  jobs = [m for m in jobs if m and valid(m[2])]
-                  matched.update(key(m[2]) for m in jobs)
-                  if not jobs or all(key(m[2]) in existing and not any(raw+managed.as_posix()+'/' in t.get('addons','') for t in existing[key(m[2])]) for m in jobs):
-                      continue
-                  hosts = [l for l in lines if re.fullmatch(r'hostname *= *[a-zA-Z0-9.*_-]+(?: *, *[a-zA-Z0-9.*_-]+)*',l)]
-                  rules = [l for l in lines if ' url ' in l]
-                  if len(jobs)!=1 or len(hosts)!=1 or not rules or any(not re.fullmatch(r'\^https?\S+ url script-(?:request|response)-(?:header|body) https://\S+',l) or not valid(l.split()[-1]) for l in rules):
-                      print('需人工检查',folder)
-                      continue
-                  cron,link,name = jobs[0].groups()
-                  if not re.fullmatch(r'[^=,\r\n]{1,80}',name) or '签到' not in name:
-                      print('跳过非标准任务',folder)
-                      continue
-                  if slug=='lvcchong':
-                      name += '（App）' if category=='app' else '（小程序）'
-                  out = managed / (category+'-'+slug+'.snippet')
-                  if out.is_symlink():
-                      raise ValueError('附加组件路径异常')
-                  body = '\n'.join(rules)+'\n\n'+hosts[0]+'\n'
-                  if not out.exists() or out.read_text(encoding='utf8') != body:
-                      out.write_text(body,encoding='utf8')
-                      print('生成附加组件',folder)
-                  if key(link) not in existing:
-                      item = dict(config=f'{cron} {link}, tag={name}, img-url=calendar.system, enabled=false',
-                                  addons=f'{raw}{out.as_posix()}, tag={name}（获取登录凭据）')
-                      tasks.append(item)
-                      existing[key(link)] = [item]
-                      changes += 1
-                      print('新增',name)
-          if not matched:
-              raise ValueError('未识别到 Paperclip 配置')
-          print('Paperclip 已识别脚本',len(matched),'合集共',len(tasks),'条')
+                  body = section[1]
+                  def local(u):
+                      return identity(u).startswith(base) and re.fullmatch(r'[\w.-]+\.js(?:\?v=[\d.]+)?',u.split('/')[-1]) and (doc.parent/u.split('/')[-1].split('?')[0]).is_file()
+                  for time,url,name in jobs(body):
+                      if not local(url):
+                          continue
+                      if inactive(read('paper',folder+'/'+url.split('/')[-1].split('?')[0])[:1200]):
+                          archived.add(identity(url))
+                          continue
+                      lines = rulelines(body)
+                      if not lines or not all(local(l.split()[-1]) for l in lines):
+                          continue
+                      if slug=='lvcchong':
+                          name += '（App）' if cat=='app' else '（小程序）'
+                      paper.append((cat+'-'+slug,time,url,name,lines,hosts(body)))
+          if not paper:
+              raise ValueError('Paperclip 未找到有效配置')
 
-          if changes:
-              data['description'] = re.sub(r'^\d+ 条任务', f'{len(tasks)} 条任务', data['description'])
-              target.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-      - name: 仅提交订阅文件
+          zen = []
+          for f in sorted((ROOT/'qx/docs/qx').glob('*.snippet')):
+              if not re.fullmatch(r'[\w-]+\.snippet',f.name):
+                  continue
+              rules = read('qx','docs/qx/'+f.name)
+              if inactive(rules):
+                  archived.update(key(t) for t in old if identity(t.get('addons','').split(',')[0])==identity(Z+'main/docs/qx/'+f.name))
+                  continue
+              refs = {l.split()[-1] for l in rulelines(rules)}
+              if len(refs)!=1 or not hosts(rules):
+                  continue
+              ref = refs.pop()
+              match = re.fullmatch(re.escape(Z)+r'(?:refs/heads/)?main/([\w.-]+\.js)(\?v=[0-9.]+)?',ref)
+              if not match:
+                  continue
+              src = read('qx',match[1])
+              if inactive(src[:1200]):
+                  archived.add(identity(ref))
+                  continue
+              candidates = [j for j in jobs(src) if identity(j[1])==identity(ref)]
+              if len(candidates)!=1:
+                  continue
+              time,url,name = candidates[0]
+              if not re.fullmatch(re.escape(Z)+r'(?:refs/heads/)?main/[\w.-]+\.js(?:\?v=[0-9.]+)?',url):
+                  continue
+              if not re.search('签到|打卡|每日|积分|随乐游|全部任务|checkin|sign.?in',name+' '+src[:1500],re.I):
+                  continue
+              if f.stem in ('mixc','nodeseek','qqmusic'):
+                  name = {'mixc':'一点万象签到','nodeseek':'NodeSeek签到','qqmusic':'QQ音乐全部任务'}[f.stem]+'（ZenmoFeiShi 备选）'
+              zen.append((time,url,name,Z+'main/docs/qx/'+f.name+(match[2] or '')))
+          if not zen:
+              raise ValueError('Qx 未找到有效配置')
+
+          # 补充来源只采用已核对的项目，按项目拆开 hostname，避免挂载整个合集。
+          extra = []
+          def add_extra(code,time,url,name,rules,domains,script,conf,header=''):
+              k = identity(url)
+              if inactive(header+'\n'+conf):
+                  archived.add(k)
+                  return
+              for u in [url]+[line.split()[-1] for line in rules]:
+                  if not re.fullmatch(r'https://raw\.githubusercontent\.com/[a-zA-Z0-9_./-]+\.js(?:\?v=[a-zA-Z0-9_.-]+)?',u):
+                      raise ValueError('脚本地址需核对 '+code)
+              addon,artifact = snippet(code,rules,domains,{identity(script)})
+              extra.append((task(time,url,name,addon),artifact))
+          for stem in ('wentiweilaihui_signin','huaruntong_999_quiz','qishui_signin','kurobbs_wuwa_signin',
+                       'taptap_wuwa_signin','yaduo_signin','huazhu_signin','cmcc_qd7_signin','cmcc_js_signin'):
+              conf = read('signup',stem+'.conf')
+              js = S+stem+'.js'
+              if inactive(conf):
+                  archived.add(identity(js))
+                  continue
+              [(time,url,name)] = [j for j in jobs(conf) if identity(j[1])==identity(js)]
+              if stem in ('cmcc_qd7_signin','cmcc_js_signin'):
+                  name += '（待验证）'
+              if stem=='qishui_signin':
+                  name += '（实验版）'
+              add_extra('signup-'+stem,time,url,name,rulelines(conf),hosts(conf),js,conf,read('signup',stem+'.js')[:1200])
+          capture = read('sky','checkin/capture.conf')
+          for stem,domain in [('tasiting','sss-web.tastientech.com'),('xiecheng','m.ctrip.com'),
+                              ('fengxianghui','fxh.ftms.com.cn'),('wangyu','vip-gateway.wywk.cn')]:
+              js = X+stem+'.js'
+              src = read('sky','checkin/'+stem+'.js')
+              if inactive(src[:1200]):
+                  archived.add(identity(js))
+                  continue
+              matches = [j for j in jobs(src) if identity(j[1])==identity(js)]
+              if not matches and stem=='wangyu':
+                  matches = [('40 8 * * *',js,'网鱼电竞签到')]
+              [(time,url,name)] = matches
+              lines = [l for l in rulelines(capture) if identity(l.split()[-1])==identity(js)]
+              if domain not in hosts(capture) or not all(domain in l.replace(chr(92),'') for l in lines):
+                  raise ValueError('请核对单项域名 '+stem)
+              add_extra('sky-'+stem,time,url,name,lines,[domain],js,'',src[:1200])
+          for folder,confname,main,cookie,time,name in [
+           ('mxbc','mxbc-v3','mxbc-v3.js?v=3','mxbc-v3.js','22 8 * * *','蜜雪冰城签到'),
+           ('meituan-coupon','meituan-coupon','meituan-coupon.js','meituan-coupon.js','30 8 * * *','美团每日领券'),
+           ('jd-signin','jd-signin-v2','SignIn-v2.js','GetCookie-v2.js','1 0 * * *','京东领京豆签到')]:
+              conf = read('rewrite',folder+'/'+confname+'.conf')
+              head = read('rewrite',folder+'/'+main.split('?')[0])[:1200]
+              read('rewrite',folder+'/'+cookie)
+              base = R+folder+'/'
+              add_extra('rewrite-'+folder,time,base+main,name,rulelines(conf),hosts(conf),base+cookie,conf,head)
+
+          def reason(t):
+              k = key(t)
+              if k in archived or any(k.startswith(path) for path in dead_folders):
+                  return '归档'
+              if any(k.startswith(identity(prefix)) for prefix in (P,Z,S,X,R)) and covered(k,label(t)):
+                  return '青龙已覆盖'
+              return ''
+          fresh = {key(t):t for t,_ in extra}
+          zmap = {identity(url):(url,addon) for _,url,_,addon in zen}
+          tasks = []
+          for t in old:
+              k = key(t)
+              why = reason(t)
+              if why:
+                  log('过滤（'+why+'）'+label(t))
+                  continue
+              if k in zmap or k in fresh:
+                  before = t.copy()
+                  u,a = zmap[k] if k in zmap else ('https://'+link(fresh[k]),fresh[k]['addons'].split(',')[0])
+                  t['config'] = t['config'].replace('https://'+link(t),u,1)
+                  if t.get('addons','').startswith((Z,RAW+'hotmonet/paperclip/')) and ', tag=' in t['addons']:
+                      t['addons'] = a+', tag='+t['addons'].split(', tag=',1)[1]
+                  if before!=t:
+                      log('更新 '+label(t))
+              tasks.append(t)
+          kept = len(tasks)
+          bykey = {key(t):t for t in tasks}
+          names = {standard(label(t)) for t in tasks}
+          def merge(t,artifact=None):
+              k = key(t)
+              if reason(t):
+                  return
+              if k not in bykey or (k.endswith('/app/qqmusic/qqmusic.js') and standard(label(t)) not in names):
+                  if standard(label(t)) in names:
+                      return
+                  tasks.append(t)
+                  bykey[k]=t
+                  names.add(standard(label(t)))
+                  log('新增 '+label(t))
+              if artifact and artifact[0].as_posix() in bykey[k].get('addons',''):
+                  generated[artifact[0]]=artifact[1]
+          for entry in zen:
+              merge(task(*entry))
+          for code,time,url,name,lines,domains in paper:
+              existing = bykey.get(identity(url))
+              if existing and '/auto-cookie/' not in existing.get('addons','') and slug!='qqmusic':
+                  continue
+              if covered(identity(url),name) or not re.search('签到|打卡|每日任务|定时金币|红包雨',name):
+                  continue
+              addon,artifact = snippet(code,lines,domains,{identity(l.split()[-1]) for l in lines})
+              merge(task(time,url,name,addon),artifact)
+          for t,artifact in extra:
+              merge(t,artifact)
+          if not tasks or any(reason(t) for t in tasks):
+              raise ValueError('清单检查失败')
+          for dest,body in generated.items():
+              if dest.is_symlink():
+                  raise ValueError('附件路径异常')
+              if not dest.exists() or dest.read_text(encoding='utf8')!=body:
+                  dest.write_text(body,encoding='utf8')
+          data['task']=tasks
+          data['description']=f'{len(tasks)} 条任务，含签到汇总。按需添加，新增默认关闭。来源：MaYIHEI、ZenmoFeiShi、d539834401、skysnow10、lailetijian-prog。'
+          file.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+          log(f'原有 {len(old)} 条，过滤 {len(old)-kept} 条，新增 {len(tasks)-kept} 条，现有 {len(tasks)} 条。')
+
+
+      - name: 有变化时只提交订阅和独立规则
+        shell: bash
         run: |
+          set -euo pipefail
           git add -- quantumultx/Paperclip_BoxJs.json quantumultx/auto-cookie/
-          git diff --cached --quiet && exit 0
+          if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m '同步两个仓库的签到任务'
+          git commit -m '同步 Quantumult X 任务，排除归档及青龙重复项'
           git push origin HEAD:main
