@@ -2014,7 +2014,7 @@
       ]
     }
   ],
-  "description": "79 条任务，含签到汇总。按需添加，新增默认关闭。来源：MaYIHEI、ZenmoFeiShi、d539834401、skysnow10、lailetijian-prog。",
+  "description": "78 条任务，含签到汇总。按需添加，新增默认关闭。来源：MaYIHEI、ZenmoFeiShi、d539834401、skysnow10、lailetijian-prog。",
   "task": [
     {
       "config": "25 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/teld.js?v=1.2.0, tag=特来电签到与CK刷新, img-url=bolt.car.fill.system, enabled=false",
@@ -2238,16 +2238,16 @@
       "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/nodeseek.snippet, tag=NodeSeek签到（ZenmoFeiShi 备选）（获取登录凭据）"
     },
     {
-      "config": "38 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/alittle_sign.js?v=1.0.0, tag=一点点奶茶签到, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/alittle.snippet?v=1.0.0, tag=一点点奶茶签到（获取登录凭据）"
+      "config": "38 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/alittle_sign.js?v=1.0.1, tag=一点点奶茶签到, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/alittle.snippet?v=1.0.1, tag=一点点奶茶签到（获取登录凭据）"
     },
     {
       "config": "25 8,12,20 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mlnb.js?v=1.0.0, tag=茉莉奶白, img-url=calendar.system, enabled=false",
       "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/mlnb.snippet?v=1.0.0, tag=茉莉奶白（获取登录凭据）"
     },
     {
-      "config": "35 7 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/ncxs.js?v=1.0.0, tag=奶茶先生, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/ncxs.snippet?v=1.0.0, tag=奶茶先生（获取登录凭据）"
+      "config": "35 7 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/ncxs.js?v=1.0.1, tag=奶茶先生, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/ncxs.snippet?v=1.0.1, tag=奶茶先生（获取登录凭据）"
     },
     {
       "config": "12 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/weigang.js?v=1.0.1, tag=卫岗牛奶, img-url=calendar.system, enabled=false",
@@ -2322,12 +2322,8 @@
       "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/baidi.snippet?v=1.0.1, tag=白帝订奶签到（获取登录凭据）"
     },
     {
-      "config": "16 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/chenguang.js?v=1.0.1, tag=晨光牛奶新鲜订, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/chenguang.snippet?v=1.0.1, tag=晨光牛奶新鲜订（获取登录凭据）"
-    },
-    {
-      "config": "40 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/pinduoduo/pinduoduo.js, tag=拼多多签到, img-url=calendar.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/hotmonet/paperclip/main/quantumultx/auto-cookie/app-pinduoduo.snippet, tag=拼多多签到（获取登录凭据）"
+      "config": "16 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/chenguang.js?v=1.0.2, tag=晨光牛奶新鲜订, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/chenguang.snippet?v=1.0.2, tag=晨光牛奶新鲜订（获取登录凭据）"
     }
   ]
 }
