@@ -239,10 +239,17 @@ jobs:
               base = R+folder+'/'
               add_extra('rewrite-'+folder,time,base+main,name,rulelines(conf),hosts(conf),base+cookie,conf,head)
 
+          # 两个上游都做百亿补贴会员打卡。只在首选脚本可用时过滤备选，不影响果园。
+          pdd_main = identity(Z+'main/pdddk.js')
+          pdd_alt = identity(P+'main/app/pinduoduo/pinduoduo.js')
+          prefer_main = any(identity(url)==pdd_main for _,url,_,_ in zen) and pdd_main not in archived
+
           def reason(t):
               k = key(t)
               if k in archived or any(k.startswith(path) for path in dead_folders):
                   return '归档'
+              if prefer_main and k==pdd_alt:
+                  return '百亿补贴会员重复'
               if any(k.startswith(identity(prefix)) for prefix in (P,Z,S,X,R)) and covered(k,label(t)):
                   return '青龙已覆盖'
               return ''
