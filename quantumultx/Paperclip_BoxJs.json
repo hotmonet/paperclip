@@ -2017,8 +2017,8 @@
   "description": "79 条任务，含签到汇总。按需添加，新增默认关闭。来源：MaYIHEI、ZenmoFeiShi、d539834401、skysnow10、lailetijian-prog。",
   "task": [
     {
-      "config": "25 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/teld.js?v=1.0.0, tag=特来电签到与CK刷新, img-url=bolt.car.fill.system, enabled=false",
-      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/teld.snippet?v=1.0.0, tag=特来电（获取登录凭据）"
+      "config": "25 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/teld.js?v=1.2.0, tag=特来电签到与CK刷新, img-url=bolt.car.fill.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/teld.snippet?v=1.2.0, tag=特来电（获取登录凭据）"
     },
     {
       "config": "5 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/cmcc_sign.js?v=1.0.1, tag=中国移动签到有礼（ZenmoFeiShi）, img-url=antenna.radiowaves.left.and.right.system, enabled=false",
