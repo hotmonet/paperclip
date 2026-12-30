@@ -2014,7 +2014,7 @@
       ]
     }
   ],
-  "description": "78 条任务，含签到汇总。按需添加，新增默认关闭。来源：MaYIHEI、ZenmoFeiShi、d539834401、skysnow10、lailetijian-prog。",
+  "description": "79 条任务，含签到汇总。按需添加，新增默认关闭。来源：MaYIHEI、ZenmoFeiShi、d539834401、skysnow10、lailetijian-prog。",
   "task": [
     {
       "config": "25 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/teld.js?v=1.2.0, tag=特来电签到与CK刷新, img-url=bolt.car.fill.system, enabled=false",
@@ -2324,6 +2324,10 @@
     {
       "config": "16 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/chenguang.js?v=1.0.2, tag=晨光牛奶新鲜订, img-url=calendar.system, enabled=false",
       "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/chenguang.snippet?v=1.0.2, tag=晨光牛奶新鲜订（获取登录凭据）"
+    },
+    {
+      "config": "23 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/hlyl.js?v=1.0.0, tag=活力伊利, img-url=calendar.system, enabled=false",
+      "addons": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/hlyl.snippet?v=1.0.0, tag=活力伊利（获取登录凭据）"
     }
   ]
 }
